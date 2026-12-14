@@ -14,6 +14,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from . import stt
+from . import translate as _tr
 from .translate import LANGS, translate_text
 from .db import DB_KIND, Base, SessionLocal, engine, get_db
 from .models import Transcription
@@ -150,7 +151,7 @@ def translate_item(tid: int, to: str, db: Session = Depends(get_db)):
         raise HTTPException(404, "Not found")
     out = translate_text(t.text, to)
     if out is None:
-        raise HTTPException(502, "Translation service unavailable")
+        raise HTTPException(502, f"Translation failed: {_tr.LAST_ERROR or 'service unavailable'}")
     t.translated_text, t.target_lang, t.updated_at = out, to, datetime.utcnow()
     db.commit()
     return to_dict(t)

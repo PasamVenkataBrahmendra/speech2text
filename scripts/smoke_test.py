@@ -1,6 +1,6 @@
 """Post-deploy check:  python scripts/smoke_test.py https://YOUR-USER-YOUR-SPACE.hf.space
 Verifies health, model, database, CRUD, translation endpoint and the WebSocket."""
-import json, sys, time, urllib.request, asyncio
+import json, sys, time, urllib.request, urllib.error, asyncio
 
 base = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:7860").rstrip("/")
 ok = True
@@ -10,9 +10,12 @@ def call(method, path, body=None):
     req = urllib.request.Request(base + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        raw = r.read()
-        return r.status, (json.loads(raw) if raw else None)
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            raw = r.read()
+            return r.status, (json.loads(raw) if raw else None)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode()[:300]}")
 
 
 def check(name, cond, extra=""):

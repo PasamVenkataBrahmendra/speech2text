@@ -23,7 +23,13 @@ LANGS = {
 _FIX = {"zh": "zh-CN", "he": "iw"}   # whisper code -> google code
 LAST_ERROR = ""
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODELS = [m for m in (os.getenv("GROQ_TRANSLATE_MODEL"), "llama-3.3-70b-versatile", "llama-3.1-8b-instant") if m]
+GROQ_MODELS = [
+    m for m in (
+        os.getenv("GROQ_TRANSLATE_MODEL"),
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b"
+    ) if m
+]
 
 
 def _groq_translate(text: str, target: str) -> str | None:

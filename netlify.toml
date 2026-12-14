@@ -1,0 +1,5 @@
+# Frontend-only deploy. The Python backend runs on Hugging Face Spaces.
+[build]
+  base    = "frontend"
+  publish = "frontend"
+  command = ""

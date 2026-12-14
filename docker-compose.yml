@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: s2t}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/s2t
+      PORT: 7860
+    ports: ["7860:7860"]
+    depends_on: [db]
+volumes: {pgdata: {}}

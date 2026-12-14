@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>बोल · Bol — Hinglish Live Transcriber</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080f;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.09);
+  --ink:#eef0f7;--mut:#8b90a3;--hi:#ffb454;--en:#5ee0ff;--x:#c4a1ff;--acc:#8b7bff;--acc2:#ff6bd5;--red:#ff4d6d;--ok:#4ade80;
+  --blob1:#5b3df5;--blob2:#ff3d9a;--blob3:#00c2ff;--shadow:0 20px 60px rgba(0,0,0,.45);
+}
+[data-theme=light]{
+  --bg:#f4f5fb;--panel:rgba(255,255,255,.7);--panel2:rgba(255,255,255,.95);--line:rgba(20,22,40,.09);
+  --ink:#14162b;--mut:#6a6f86;--hi:#d9780a;--en:#0891b2;--x:#7c3aed;--acc:#5b45ee;--acc2:#d6309c;--shadow:0 20px 50px rgba(60,60,120,.15);
+  --blob1:#b9aaff;--blob2:#ffb3e0;--blob3:#a6ecff;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;transition:background .4s}
+/* aurora */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(110px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--blob1);top:-18vw;left:-10vw}
+.aurora i:nth-child(2){background:var(--blob2);bottom:-25vw;right:-12vw;animation-delay:-8s;opacity:.28}
+.aurora i:nth-child(3){background:var(--blob3);top:30vh;left:35vw;width:35vw;height:35vw;animation-delay:-14s;opacity:.2}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15) rotate(25deg)}}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 24px 'Tiro Devanagari Hindi',serif;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 28px rgba(139,123,255,.45)}
+.brand h1{margin:0;font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.5px}
+.brand p{margin:0;color:var(--mut);font-size:13px}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:var(--mut);backdrop-filter:blur(12px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}.dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.rec{background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:16px;backdrop-filter:blur(12px);transition:.2s}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+/* glass card */
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--shadow)}
+/* studio */
+.studio{padding:26px;margin-bottom:22px;position:relative;overflow:hidden}
+.studio::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(139,123,255,.6),transparent 40%,rgba(255,107,213,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.stage{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+@media(max-width:720px){.stage{grid-template-columns:1fr;justify-items:center}}
+.orb-wrap{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}
+.recording .ring{animation:ripple 2.2s infinite}.recording .ring:nth-child(2){animation-delay:.7s}.recording .ring:nth-child(3){animation-delay:1.4s}
+@keyframes ripple{0%{transform:scale(.75);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.orb{position:relative;width:98px;height:98px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:34px;background:radial-gradient(circle at 30% 25%,#b3a8ff,var(--acc) 45%,#4631d6);box-shadow:0 12px 40px rgba(110,90,255,.55),inset 0 -6px 18px rgba(0,0,0,.25);transition:transform .25s,box-shadow .3s}
+.orb:hover{transform:scale(1.06)}.orb:active{transform:scale(.96)}
+.recording .orb{background:radial-gradient(circle at 30% 25%,#ff9bb0,var(--red) 50%,#c1123a);box-shadow:0 12px 44px rgba(255,77,109,.6),inset 0 -6px 18px rgba(0,0,0,.25)}
+.viz-col{min-width:0}
+canvas{width:100%;height:96px;display:block}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.timer{font:600 26px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:6px 12px;border-radius:9px;font:500 13px Inter;cursor:pointer;transition:.2s}
+.seg button.active{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 4px 14px rgba(139,123,255,.4)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut);margin:0 0 5px 2px}
+/* live transcript */
+.transcript{margin-top:22px;padding:20px 22px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid var(--line);min-height:150px;max-height:340px;overflow:auto;font-size:19px;line-height:1.85}
+[data-theme=light] .transcript{background:rgba(255,255,255,.55)}
+.transcript .ph{color:var(--mut);font-size:15px}
+.w{display:inline;animation:rise .45s cubic-bezier(.2,.8,.2,1) both;margin-right:.28em}
+@keyframes rise{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+.l-hi{color:var(--hi)}.l-en{color:var(--en)}.l-x{color:var(--x)}
+.chip{display:inline-block;font:600 10px Inter;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:99px;margin-right:8px;vertical-align:middle;border:1px solid currentColor;opacity:.9}
+.partial{color:var(--mut);font-style:italic}.caret{display:inline-block;width:2px;height:1.1em;background:var(--acc);margin-left:3px;vertical-align:text-bottom;animation:blink 1s infinite}
+.sentence{display:block;margin-bottom:6px}
+/* live mix */
+.mix{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:var(--mut)}
+.mixbar{flex:1;height:8px;border-radius:99px;overflow:hidden;display:flex;background:var(--line)}
+.mixbar span{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mixbar .hi{background:var(--hi)}.mixbar .en{background:var(--en)}.mixbar .x{background:var(--x)}
+.legend b{font-weight:600}.legend .hi{color:var(--hi)}.legend .en{color:var(--en)}
+/* bento stats */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:720px){.bento{grid-template-columns:repeat(2,1fr)}}
+.tile{padding:18px 20px;border-radius:20px;position:relative;overflow:hidden;transition:.3s}
+.tile:hover{transform:translateY(-4px)}
+.tile .n{font:700 34px 'Space Grotesk',sans-serif;letter-spacing:-1px;background:linear-gradient(135deg,var(--ink),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .t{color:var(--mut);font-size:12.5px}.tile .em{position:absolute;right:14px;top:10px;font-size:22px;opacity:.5}
+/* history */
+.hist-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 2px 14px}
+.hist-head h2{margin:0;font:700 20px 'Space Grotesk'}
+.search{position:relative;flex:1;max-width:360px;min-width:200px}
+.search input{width:100%;padding:10px 40px 10px 38px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;backdrop-filter:blur(12px);outline:0;transition:.2s}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(139,123,255,.18)}
+.search::before{content:"⌕";position:absolute;left:14px;top:7px;font-size:18px;color:var(--mut)}
+.search kbd{position:absolute;right:10px;top:9px;font:11px Inter;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{padding:18px 20px;border-radius:20px;transition:.3s;display:flex;flex-direction:column;animation:rise .5s both}
+.card:hover{transform:translateY(-4px);border-color:rgba(139,123,255,.5)}
+.card h3{margin:0 0 3px;font:600 16px 'Space Grotesk';display:flex;gap:8px;align-items:center}
+.meta{color:var(--mut);font-size:12px;margin-bottom:10px}
+.body{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1;color:var(--ink);opacity:.92}
+.card.open .body{-webkit-line-clamp:unset;display:block}
+.acts{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.acts button,.acts a{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:5px 10px;font:500 12.5px Inter;cursor:pointer;text-decoration:none;transition:.2s}
+.acts button:hover,.acts a:hover{border-color:var(--acc);transform:translateY(-1px)}
+.acts .del:hover{border-color:var(--red);color:var(--red)}
+.star{color:var(--hi)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mut)}.empty .big{font-size:42px}
+/* dialog + toast */
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);width:min(640px,92vw);padding:22px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+dialog h2{margin:0 0 12px;font:700 20px 'Space Grotesk'}
+dialog input,dialog textarea{width:100%;margin-bottom:12px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;outline:0}
+dialog textarea{min-height:220px;resize:vertical}dialog input:focus,dialog textarea:focus{border-color:var(--acc)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:9px 18px;font:600 14px Inter;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#fff;box-shadow:0 6px 20px rgba(139,123,255,.4)}
+.btn.danger{background:var(--red);border:0;color:#fff}
+.row-end{display:flex;justify-content:flex-end;gap:10px}
+#toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:50}
+.toast{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:500;font-size:13.5px;box-shadow:var(--shadow);animation:rise .35s both}
+.hint{text-align:center;color:var(--mut);font-size:12px;margin-top:26px}.hint kbd{border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0 2px}
+
+.sel{appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b90a3' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:8px 34px 8px 12px;font:500 13px Inter;cursor:pointer;max-width:200px;outline:0}
+.sel:focus{border-color:var(--acc)}.sel option{background:#14162b;color:#eef0f7}
+.tr{display:block;margin:2px 0 8px;padding-left:12px;border-left:2px solid var(--acc);color:var(--ink);font-size:17px;opacity:.95}
+.l-tr{color:var(--acc)}.body.trb{flex:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+<div class="wrap">
+
+<header>
+  <div class="brand"><div class="logo">बो</div><div><h1>Bol · Hinglish Live</h1><p>Speak in any language. Get the script in any language.</p></div></div>
+  <div class="tools"><span class="pill"><span class="dot" id="dot"></span><span id="status">Ready</span></span><button class="icon-btn" id="themeBtn" title="Toggle theme">☾</button></div>
+</header>
+
+<section class="glass studio" id="studio">
+  <div class="stage">
+    <div class="orb-wrap"><span class="ring"></span><span class="ring"></span><span class="ring"></span><button class="orb" id="mic" aria-label="Start or stop recording">🎙</button></div>
+    <div class="viz-col">
+      <canvas id="viz"></canvas>
+      <div class="bar-row">
+        <div class="timer" id="timer">00:00</div>
+        <div class="ctl">
+          <div><p class="lbl">Speak in</p><select class="sel" id="langSel"><option value="auto">Auto-detect</option></select></div>
+          <div><p class="lbl">Write script in</p><select class="sel" id="targetSel"><option value="">Same as spoken</option></select></div>
+          <div><p class="lbl">Hinglish style</p><div class="seg" id="scriptSeg">
+            <button data-v="roman" class="active">Roman</button><button data-v="native">देवनागरी</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="transcript" id="live"><span class="ph">Tap the orb (or press <b>Space</b>) and say something like “Kal meeting hai, can you share the report?”</span></div>
+  <div class="mix"><span>Language mix</span><div class="mixbar"><span class="hi" id="mHi" style="width:0"></span><span class="en" id="mEn" style="width:0"></span><span class="x" id="mX" style="width:0"></span></div><span class="legend"><b class="hi" id="pHi">0%</b> Hindi · <b class="en" id="pEn">0%</b> English</span></div>
+</section>
+
+<section class="bento">
+  <div class="glass tile"><span class="em">📝</span><div class="n" id="sCount">0</div><div class="t">Transcripts</div></div>
+  <div class="glass tile"><span class="em">🔤</span><div class="n" id="sWords">0</div><div class="t">Words captured</div></div>
+  <div class="glass tile"><span class="em">⏱</span><div class="n" id="sMin">0</div><div class="t">Minutes spoken</div></div>
+  <div class="glass tile"><span class="em">🌐</span><div class="n" id="sLang">0</div><div class="t">Languages heard</div></div>
+</section>
+
+<div class="hist-head">
+  <h2>History</h2>
+  <div class="search"><input id="q" placeholder="Search your words…"><kbd>/</kbd></div>
+  <div style="display:flex;gap:8px"><div class="seg" id="filterSeg"><button data-v="all" class="active">All</button><button data-v="star">★ Starred</button></div><button class="btn primary" id="newBtn">+ New</button></div>
+</div>
+<div class="cards" id="list"></div>
+<p class="hint"><kbd>Space</kbd> record &nbsp;·&nbsp; <kbd>/</kbd> search &nbsp;·&nbsp; <kbd>Esc</kbd> close</p>
+</div>
+
+<dialog id="dlg"><h2 id="dTitle">Edit transcript</h2><input id="eTitle" placeholder="Title"><textarea id="eText" placeholder="Transcript text"></textarea>
+  <div class="row-end"><button class="btn" id="eCancel">Cancel</button><button class="btn primary" id="eSave">Save</button></div></dialog>
+<dialog id="delDlg"><h2>Delete this transcript?</h2><p style="color:var(--mut)">This can't be undone.</p><div class="row-end"><button class="btn" id="dNo">Keep it</button><button class="btn danger" id="dYes">Delete</button></div></dialog>
+<dialog id="trDlg"><h2>Generate script in…</h2><p style="color:var(--mut);margin-top:0">Pick any language — the original text is kept.</p><select class="sel" id="trSel" style="width:100%;margin-bottom:14px"></select><div class="row-end"><button class="btn" id="trNo">Cancel</button><button class="btn primary" id="trGo">Translate</button></div></dialog>
+<div id="toasts"></div>
+
+<script>
+/* Set this to your backend URL when the frontend is hosted separately (e.g. Netlify).
+   Leave empty when the backend serves this page itself. */
+window.BACKEND_URL="";
+const API=(window.BACKEND_URL||'').replace(/\/$/,'');
+const WS_BASE=API?API.replace(/^http/,'ws'):`${location.protocol==='https:'?'wss':'ws'}://${location.host}`;
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let LANGNAME={};const lname=c=>(LANGNAME[c]||c||'').split(' (')[0];
+let trId=null,ws,ctx,stream,node,analyser,recording=false,finals=[],partial='',editingId=null,deleteId=null,t0=0,timerH,cache={};
+const cfg={language:'auto',target:'',script:'roman',filter:'all'};
+
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>e.remove(),2600)}
+function setStatus(t,state){$('status').textContent=t;$('dot').className='dot '+(state||'')}
+/* segmented controls */
+function seg(id,key,cb){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(c=>c.classList.toggle('active',c===b));cfg[key]=b.dataset.v;cb&&cb()}}
+seg('scriptSeg','script');seg('filterSeg','filter',()=>load());
+/* theme */
+$('themeBtn').onclick=()=>{const d=document.documentElement,l=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=l;$('themeBtn').textContent=l==='dark'?'☾':'☀'};
+
+/* ---------- live transcript rendering ---------- */
+function words(t,cls){return t.split(/\s+/).filter(Boolean).map(w=>`<span class="w ${cls}">${esc(w)}</span>`).join('')}
+function langCls(l){return l==='hi'?'l-hi':l==='en'?'l-en':'l-x'}
+let rendered=0;
+function renderLive(){
+  const el=$('live');
+  if(!finals.length&&!partial){el.innerHTML=recording?'<span class="ph">Listening… speak naturally.</span>':el.innerHTML;return}
+  el.innerHTML=finals.map(f=>`<span class="sentence"><span class="chip ${langCls(f.lang)}">${f.lang||'?'}</span>${words(f.text,langCls(f.lang))}${f.translated?`<span class="tr"><span class="chip l-tr">→ ${esc(lname(f.target))}</span>${esc(f.translated)}</span>`:''}</span>`).join('')
+    +(partial?`<span class="sentence partial">${esc(partial)}<span class="caret"></span></span>`:'');
+  el.scrollTop=el.scrollHeight;updateMix(finals);
+}
+function mixOf(segs){const c={hi:0,en:0,x:0};let tot=0;segs.forEach(s=>{const n=(s.text||'').split(/\s+/).filter(Boolean).length;tot+=n;c[s.lang==='hi'?'hi':s.lang==='en'?'en':'x']+=n});return{c,tot}}
+function updateMix(segs){const{c,tot}=mixOf(segs),p=k=>tot?Math.round(c[k]/tot*100):0;
+  $('mHi').style.width=p('hi')+'%';$('mEn').style.width=p('en')+'%';$('mX').style.width=p('x')+'%';$('pHi').textContent=p('hi')+'%';$('pEn').textContent=p('en')+'%'}
+
+/* ---------- waveform ---------- */
+const cv=$('viz'),g=cv.getContext('2d');let ph=0;
+function fit(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;g.setTransform(r,0,0,r,0,0)}addEventListener('resize',fit);fit();
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function draw(){
+  requestAnimationFrame(draw);const w=cv.clientWidth,h=cv.clientHeight;g.clearRect(0,0,w,h);ph+=.03;
+  const bars=Math.floor(w/9);let data=null;
+  if(analyser&&recording){data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data)}
+  const grd=g.createLinearGradient(0,0,w,0);grd.addColorStop(0,css('--acc'));grd.addColorStop(.5,css('--acc2'));grd.addColorStop(1,css('--en'));g.fillStyle=grd;
+  for(let i=0;i<bars;i++){
+    const x=i*9+2;let v;
+    if(data){const idx=Math.floor(Math.pow(i/bars,1.6)*data.length*.6);v=data[idx]/255}
+    else v=.06+.05*Math.sin(ph+i*.35)+.03*Math.sin(ph*1.7+i*.12);
+    const bh=Math.max(3,v*h*.95);g.globalAlpha=data?.9:.45;
+    g.beginPath();g.roundRect(x,(h-bh)/2,5,bh,3);g.fill();
+  }
+}draw();
+
+/* ---------- audio capture + websocket ---------- */
+const workletSrc=`class P extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor('pcm',P)`;
+let starting=false,modelReady=false;
+async function start(){
+  if(starting)return;starting=true;
+  finals=[];partial='';$('live').innerHTML='';updateMix([]);
+  try{
+    if(!navigator.mediaDevices||!window.AudioWorklet){setStatus('Unsupported');toast('Open via http://localhost:8000 (or HTTPS) in Chrome/Edge');return}
+    setStatus('Requesting mic…');
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}})}
+    catch(e){setStatus('Mic blocked');toast(e.name==='NotAllowedError'?'Mic permission denied — click the 🔒 in the address bar and allow Microphone':'Mic error: '+e.message);return}
+    try{ctx=new AudioContext();await ctx.resume();
+      await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([workletSrc],{type:'application/javascript'})))}
+    catch(e){setStatus('Audio error');toast('Audio setup failed: '+e.message);teardown();return}
+    setStatus(modelReady?'Connecting…':'Loading speech model… (first run downloads it)');
+    let ready=false;
+    ws=new WebSocket(`${WS_BASE}/ws/transcribe`);
+    ws.onopen=()=>ws.send(JSON.stringify({type:'start',language:cfg.language,target:cfg.target,script:cfg.script}));
+    ws.onmessage=e=>{const m=JSON.parse(e.data);
+      if(m.type==='ready'){ready=true;modelReady=true;beginStreaming()}
+      else if(m.type==='partial'){partial=m.text;renderLive()}
+      else if(m.type==='final'){finals.push(m);partial='';renderLive()}
+      else if(m.type==='error'){toast(m.message);setStatus('Error');if(!ready)teardown()}
+      else if(m.type==='saved'){setStatus('Saved ✓','on');toast('Transcript saved to your history');load();setTimeout(()=>setStatus('Ready'),2500)}};
+    ws.onerror=()=>{};
+    ws.onclose=()=>{
+      if(recording){teardown();setStatus('Disconnected');toast('Server connection lost')}
+      else if(!ready){teardown();setStatus('Server unreachable');toast('WebSocket failed. Is the server running? Try: pip install "uvicorn[standard]"')}};
+  }finally{starting=false}
+}
+function teardown(){
+  recording=false;clearInterval(timerH);$('studio').classList.remove('recording');$('mic').textContent='🎙';
+  stream&&stream.getTracks().forEach(t=>t.stop());node&&node.disconnect();if(ctx&&ctx.state!=='closed')ctx.close();
+  analyser=null;stream=node=ctx=null;
+}
+async function pollHealth(){
+  try{const h=await fetch(API+'/api/health').then(r=>r.json());
+    if(h.status==='ready'){modelReady=true;if(!recording)setStatus('Ready');return}
+    if(h.status==='error'){setStatus('Model error');toast('Model failed to load: '+h.error);return}
+    if(!recording)setStatus('Loading speech model…');
+  }catch(e){}
+  setTimeout(pollHealth,1500);
+}
+function beginStreaming(){
+  const src=ctx.createMediaStreamSource(stream);node=new AudioWorkletNode(ctx,'pcm');
+  analyser=ctx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.75;src.connect(analyser);
+  const ratio=ctx.sampleRate/16000;let pos=0,carry=new Float32Array(0);
+  node.port.onmessage=e=>{
+    const inp=new Float32Array(carry.length+e.data.length);inp.set(carry);inp.set(e.data,carry.length);const out=[];
+    while(pos+ratio<=inp.length){let s=0,n=0;for(let k=Math.floor(pos);k<Math.floor(pos+ratio);k++){s+=inp[k];n++}out.push(s/n);pos+=ratio}
+    carry=inp.slice(Math.floor(pos));pos-=Math.floor(pos);
+    const pcm=new Int16Array(out.length);for(let i=0;i<out.length;i++){const v=Math.max(-1,Math.min(1,out[i]));pcm[i]=v<0?v*32768:v*32767}
+    if(ws.readyState===1&&pcm.length)ws.send(pcm.buffer)};
+  src.connect(node);recording=true;$('studio').classList.add('recording');$('mic').textContent='■';
+  setStatus('Listening','rec');t0=Date.now();timerH=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250);renderLive();
+}
+function stop(){
+  setStatus('Finishing…');const w=ws;teardown();
+  if(w&&w.readyState===1)w.send(JSON.stringify({type:'stop'}));
+}
+$('mic').onclick=()=>recording?stop():start();
+
+/* ---------- history (CRUD) ---------- */
+function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t=performance.now();(function f(n){const k=Math.min(1,(n-t)/700);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t)}
+function ago(d){const s=(Date.now()-new Date(d))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+function mixBar(t){const{c,tot}=mixOf(t.segments||[]);if(!tot)return'';const p=k=>c[k]/tot*100;return `<div class="mixbar" style="margin:0 0 10px" title="Hindi ${Math.round(p('hi'))}% · English ${Math.round(p('en'))}%"><span class="hi" style="width:${p('hi')}%"></span><span class="en" style="width:${p('en')}%"></span><span class="x" style="width:${p('x')}%"></span></div>`}
+async function load(){
+  const p=new URLSearchParams({q:$('q').value,starred:cfg.filter==='star'});
+  const [d,s]=await Promise.all([fetch(API+'/api/transcriptions?'+p).then(r=>r.json()),fetch(API+'/api/stats').then(r=>r.json())]);
+  countUp($('sCount'),s.count);countUp($('sWords'),s.words);countUp($('sMin'),s.minutes);countUp($('sLang'),Object.keys(s.languages).length);
+  cache={};d.items.forEach(t=>cache[t.id]=t);
+  $('list').innerHTML=d.items.map((t,i)=>`<article class="glass card" style="animation-delay:${i*40}ms" data-id="${t.id}">
+    <h3>${t.starred?'<span class="star">★</span>':''}${esc(t.title)}</h3>
+    <div class="meta">${ago(t.created_at)} · ${t.duration_sec}s · ${t.word_count} words · ${t.languages.split(',').filter(Boolean).map(l=>LANGNAME[l]||l).join(' + ')||'—'}</div>
+    ${mixBar(t)}<div class="body">${esc(t.text)}</div>${t.translated_text?`<div class="body trb"><span class="chip l-tr">→ ${esc(lname(t.target_lang))}</span>${esc(t.translated_text)}</div>`:''}
+    <div class="acts"><button data-a="open">Expand</button><button data-a="edit">Edit</button><button data-a="star">${t.starred?'Unstar':'★ Star'}</button><button data-a="copy">Copy</button><button data-a="tr">🌐 Translate</button><a href="${API}/api/transcriptions/${t.id}/export">Export</a><button class="del" data-a="del">Delete</button></div></article>`).join('')
+    ||`<div class="empty"><div class="big">🎙</div><p>${$('q').value?'No matches.':'Nothing here yet — record your first sentence!'}</p></div>`;
+}
+$('list').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const card=b.closest('.card'),id=+card.dataset.id,t=cache[id],a=b.dataset.a;
+  if(a==='open'){card.classList.toggle('open');b.textContent=card.classList.contains('open')?'Collapse':'Expand'}
+  else if(a==='edit'){editingId=id;$('dTitle').textContent='Edit transcript';$('eTitle').value=t.title;$('eText').value=t.text;$('dlg').showModal()}
+  else if(a==='star'){await api('PUT',id,{starred:!t.starred});toast(t.starred?'Removed star':'Starred');load()}
+  else if(a==='copy'){navigator.clipboard.writeText(t.text+(t.translated_text?'\n\n'+t.translated_text:''));toast('Copied to clipboard')}
+  else if(a==='tr'){trId=id;$('trDlg').showModal()}
+  else if(a==='del'){deleteId=id;$('delDlg').showModal()}};
+const api=(m,id,body)=>fetch(API+'/api/transcriptions'+(id?'/'+id:''),{method:m,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+$('newBtn').onclick=()=>{editingId=null;$('dTitle').textContent='New transcript';$('eTitle').value='';$('eText').value='';$('dlg').showModal()};
+$('eCancel').onclick=()=>$('dlg').close();
+$('eSave').onclick=async()=>{const body={title:$('eTitle').value||'Untitled',text:$('eText').value};await api(editingId?'PUT':'POST',editingId,body);$('dlg').close();toast('Saved');load()};
+$('dNo').onclick=()=>$('delDlg').close();
+$('dYes').onclick=async()=>{await api('DELETE',deleteId);$('delDlg').close();toast('Deleted');load()};
+$('trNo').onclick=()=>$('trDlg').close();
+$('trGo').onclick=async()=>{const b=$('trGo');b.textContent='Translating…';b.disabled=true;
+  const r=await fetch(`${API}/api/transcriptions/${trId}/translate?to=${$('trSel').value}`,{method:'POST'});
+  b.textContent='Translate';b.disabled=false;$('trDlg').close();toast(r.ok?'Script generated ✓':'Translation failed — try again');load()};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(load,250)};
+addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.code==='Space'&&!typing&&!document.querySelector('dialog[open]')){e.preventDefault();$('mic').click()}
+  if(e.key==='/'&&!typing){e.preventDefault();$('q').focus()}});
+(async function init(){
+  LANGNAME=await fetch(API+'/api/languages').then(r=>r.json());
+  const opts=Object.entries(LANGNAME).map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+  $('langSel').innerHTML='<option value="auto">🌐 Auto-detect (any language)</option>'+opts;
+  $('targetSel').innerHTML='<option value="">Same as spoken</option>'+opts;$('trSel').innerHTML=opts;
+  $('langSel').onchange=e=>cfg.language=e.target.value;$('targetSel').onchange=e=>cfg.target=e.target.value;
+  load();pollHealth();
+})();
+</script></body></html>

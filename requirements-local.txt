@@ -1,0 +1,4 @@
+# Self-hosted engine: includes faster-whisper (needs ~1 GB+ RAM). Use with STT_ENGINE=local
+-r requirements.txt
+faster-whisper==1.0.3
+numpy<2
